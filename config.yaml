@@ -1,0 +1,211 @@
+# Configuration file for Semiotic-Computational Framework
+# config.yaml
+
+# Model Architecture Configuration
+model:
+  latent_dim: 512
+  feature_dim: 512
+  symbol_dim: 256
+  num_heads: 12
+  num_layers: 8
+  image_size: 256
+  num_cultures: 10
+  
+  # Peircean Attention Settings
+  peircean_attention:
+    icon_heads: 4
+    index_heads: 4
+    symbol_heads: 4
+    dropout: 0.1
+    qkv_bias: true
+    
+  # Multi-Scale CNN Settings
+  cnn:
+    base_channels: 64
+    scales: [3, 5, 7, 9]
+    use_deformable: true
+    dilation_rates: [1, 2, 4]
+    
+  # StyleGAN Settings
+  stylegan:
+    mapping_layers: 8
+    synthesis_channels: [512, 512, 512, 512, 256, 128, 64, 32]
+    noise_injection: true
+    style_mixing_prob: 0.9
+    
+  # Vector Symbolic Architecture
+  vsa:
+    hypervector_dim: 10000
+    binding_type: "hadamard"  # Options: hadamard, circular, random
+    
+# Training Configuration
+training:
+  batch_size: 8
+  learning_rate: 0.001
+  num_epochs: 100
+  gradient_clip: 1.0
+  warmup_steps: 1000
+  
+  # Optimizer Settings
+  optimizer:
+    type: "adam"  # Options: adam, adamw, sgd
+    betas: [0.9, 0.999]
+    weight_decay: 0.0001
+    
+  # Loss Weights
+  loss_weights:
+    icon: 1.0
+    index: 1.0
+    symbol: 1.0
+    adversarial: 0.5
+    reconstruction: 2.0
+    perceptual: 1.0
+    coherence: 0.5
+    
+  # Data Augmentation
+  augmentation:
+    random_flip: true
+    random_crop: true
+    color_jitter: 0.2
+    gaussian_noise: 0.01
+    
+# Semiotic Control Parameters
+semiotic:
+  # Default control strengths
+  default_controls:
+    icon_strength: 0.33
+    index_strength: 0.33
+    symbol_strength: 0.34
+    
+  # Sign classification thresholds
+  classification_thresholds:
+    icon: 0.5
+    index: 0.5
+    symbol: 0.5
+    
+  # Cultural adaptation settings
+  cultural:
+    enable_adaptation: true
+    universal_threshold: 0.7
+    max_cultural_distance: 0.5
+    
+# Visual Rhetoric Configuration
+rhetoric:
+  # Campbell's Seven Circumstances weights
+  circumstances:
+    probability_weight: 1.0
+    plausibility_weight: 1.0
+    importance_weight: 1.2
+    proximity_weight: 0.8
+    relations_weight: 1.0
+    consequences_weight: 0.9
+    
+  # Rhetorical modes
+  modes:
+    ethos_threshold: 0.6
+    pathos_threshold: 0.5
+    logos_threshold: 0.7
+    
+# Communication Analysis Settings
+communication:
+  # Information theory metrics
+  entropy_bins: 10
+  mutual_info_bins: 10
+  
+  # Coherence calculation
+  coherence:
+    memory_weight: 0.4
+    phase_weight: 0.3
+    curvature_weight: 0.3
+    
+  # Multimodal settings
+  multimodal:
+    enable_text_analysis: true
+    enable_temporal_analysis: false
+    clip_model: "ViT-B/32"
+    
+# Evaluation Configuration
+evaluation:
+  # Metric calculation settings
+  metrics:
+    calculate_sds: true  # Semiotic Disentanglement Score
+    calculate_ccc: true  # Cross-Cultural Consistency
+    calculate_re: true   # Rhetorical Effectiveness
+    calculate_mcd: true  # Mythological Content Detection
+    calculate_pca: true  # Peircean Classification Accuracy
+    
+  # Validation settings
+  validation:
+    frequency: 10  # Validate every N epochs
+    num_samples: 100
+    save_best: true
+    
+# Hardware Configuration
+hardware:
+  device: "cuda"  # Options: cuda, cpu, mps (for Apple Silicon)
+  gpu_id: 0
+  mixed_precision: true
+  gradient_accumulation: 1
+  num_workers: 4
+  
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  log_dir: "./logs"
+  tensorboard: true
+  wandb:
+    enable: false
+    project: "semiotic-visual-analysis"
+    entity: null
+    
+# Data Configuration
+data:
+  # Dataset paths
+  paths:
+    train_images: "./data/train/images"
+    val_images: "./data/val/images"
+    test_images: "./data/test/images"
+    annotations: "./data/annotations/semiotic_labels.json"
+    
+  # Preprocessing
+  preprocessing:
+    resize: [256, 256]
+    normalize: true
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    
+  # Dataset splits
+  splits:
+    train_ratio: 0.7
+    val_ratio: 0.15
+    test_ratio: 0.15
+    
+# Model Checkpointing
+checkpoint:
+  save_dir: "./checkpoints"
+  save_frequency: 10  # Save every N epochs
+  keep_last: 5  # Number of recent checkpoints to keep
+  save_optimizer: true
+  
+# Inference Configuration
+inference:
+  batch_size: 1
+  use_fp16: false
+  enable_attention_maps: true
+  save_outputs: true
+  output_dir: "./outputs"
+  
+# Experimental Features
+experimental:
+  # Advanced semiotic features
+  enable_myth_detection: true
+  enable_narrative_structure: true
+  enable_visual_metaphor: false
+  
+  # Neural architecture search
+  enable_nas: false
+  nas_search_space: "small"  # Options: small, medium, large
+  
+  # Knowledge graph integration
+  use_knowledge_graph: false
+  knowledge_graph_path: null
